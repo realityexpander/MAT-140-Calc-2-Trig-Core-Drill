@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calc 2 Trig, Trig Sub & Core Calc 1 Drill</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0c1220',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .katex-display {
+      margin: 0.4em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
+    }
+    .katex {
+      font-size: 1.12em;
+    }
+    .option-btn .katex {
+      font-size: 1.05em;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 font-bold text-white text-lg">
+          ∫
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">Calc 2 Trig &amp; Core Drill</h1>
+          <p class="text-xs text-slate-400">Step 4: Trig Integrals, Trig Sub &amp; Calc 1 Foundations</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="toggleCheatSheetBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 hover:text-indigo-200 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          Cheat Sheet
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
+
+    <!-- Mode Selector Tabs -->
+    <nav aria-label="Drill Categories" class="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <button data-mode="all" class="mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">
+        Mixed Drill (All)
+      </button>
+      <button data-mode="calc1" class="mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">
+        Calc 1 Deriv &amp; Int
+      </button>
+      <button data-mode="trig_id" class="mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">
+        Trig Identities &amp; Powers
+      </button>
+      <button data-mode="trig_sub" class="mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center">
+        Trig Substitution
+      </button>
+    </nav>
+
+    <!-- Session Stats Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+      <div class="flex flex-col">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Streak</span>
+        <span class="text-xl sm:text-2xl font-bold text-amber-400 flex items-center gap-1.5 mt-0.5">
+          <span id="statStreak">0</span>
+          <span class="text-base">🔥</span>
+        </span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Accuracy</span>
+        <span id="statAccuracy" class="text-xl sm:text-2xl font-bold text-emerald-400 mt-0.5">—</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Answered</span>
+        <span class="text-xl sm:text-2xl font-bold text-slate-100 mt-0.5">
+          <span id="statCorrect">0</span><span class="text-slate-500 text-base font-medium"> / </span><span id="statTotal" class="text-slate-300 text-lg">0</span>
+        </span>
+      </div>
+      <div class="flex items-center sm:justify-end">
+        <button id="resetStatsBtn" type="button"
+          class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-all active:scale-95">
+          Reset Stats
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz Card -->
+    <section id="quizCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl shadow-black/20 flex flex-col gap-6">
+      <!-- Card Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="categoryBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+          Category
+        </span>
+        <span class="text-xs text-slate-500 font-medium hidden sm:inline">
+          Keys: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">1–4</kbd> answer &nbsp;·&nbsp; <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">Space</kbd> next
+        </span>
+      </div>
+
+      <!-- Prompt -->
+      <div id="questionPrompt" class="text-lg sm:text-2xl font-semibold text-white leading-relaxed min-h-[3.5rem] flex flex-col justify-center">
+        <!-- Math prompt rendered here -->
+      </div>
+
+      <!-- Options Grid -->
+      <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- 4 option buttons rendered here -->
+      </div>
+
+      <!-- Feedback Box -->
+      <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border transition-all">
+        <div class="flex items-start gap-3">
+          <div id="feedbackIcon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-sm font-bold mt-0.5"></div>
+          <div class="flex-1 min-w-0">
+            <h3 id="feedbackTitle" class="text-sm sm:text-base font-bold"></h3>
+            <p id="feedbackExplanation" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Button Row -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+        <span id="poolInfo" class="text-xs text-slate-500"></span>
+        <button id="nextBtn" type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700 disabled:cursor-not-allowed text-white text-sm font-semibold border border-indigo-500/40 shadow-lg shadow-indigo-500/15 transition-all active:scale-95">
+          Next Question
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-slate-500 py-2">
+      <p>42 curated drill problems · Focus on instant recall before integrating backwards</p>
+      <p class="mt-1">
+        &copy;2026 Chris Athanas. Link to github
+        <a href="https://github.com/realityexpander/MAT-140-Calc-1-integrate-Derive-Trig-Drill"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="underline hover:text-slate-300 transition-colors">source</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Quick Reference Cheat Sheet Modal -->
+  <div id="cheatSheetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <!-- Backdrop -->
+    <div id="cheatSheetBackdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <!-- Modal Panel -->
+    <div class="relative z-10 w-full max-w-4xl max-h-[88vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 sm:p-7 flex flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 sticky top-0 bg-slate-900 z-10">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Quick Reference Cheat Sheet</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Core Calc 1 functions, Pythagorean identities &amp; Trig Sub templates</p>
+        </div>
+        <button id="closeCheatSheetBtn" type="button"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors" aria-label="Close cheat sheet">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cheatSheetContent" class="flex flex-col gap-6 text-sm">
+        <!-- Section 1: 7 Core Functions -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-indigo-400 mb-3">1. The 7 Core Functions (Know Cold)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-800/70 text-slate-300 text-xs">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Function $f(x)$</th>
+                  <th class="px-4 py-2.5 font-semibold">Derivative $f'(x)$</th>
+                  <th class="px-4 py-2.5 font-semibold">Basic Integral $\int f(x)\,dx$</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                <tr>
+                  <td class="px-4 py-2.5">$\sin(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$\cos(x)$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$-\cos(x) + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$\cos(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$-\sin(x)$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$\sin(x) + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$\tan(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$\sec^2(x)$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$\ln|\sec(x)| + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$\sec(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$\sec(x)\tan(x)$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$\ln|\sec(x)+\tan(x)| + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$e^x$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$e^x$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$e^x + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$\ln(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$\dfrac{1}{x}$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$x\ln(x) - x + C$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5">$\arctan(x)$</td>
+                  <td class="px-4 py-2.5 text-emerald-300">$\dfrac{1}{1+x^2}$</td>
+                  <td class="px-4 py-2.5 text-cyan-300">$\int \frac{dx}{1+x^2} = \arctan(x)+C$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2: Trig Identities -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-800/40 border border-slate-800 p-4">
+            <h3 class="text-xs uppercase tracking-wider font-bold text-amber-400 mb-3">2. Two Key Pythagorean Identities</h3>
+            <ul class="space-y-2.5 text-slate-200">
+              <li>$\sin^2(x) + \cos^2(x) = 1$</li>
+              <li class="text-xs text-slate-400 pl-3">$\implies \sin^2(x) = 1-\cos^2(x)$ &amp; $\cos^2(x) = 1-\sin^2(x)$</li>
+              <li class="pt-1">$1 + \tan^2(x) = \sec^2(x)$</li>
+              <li class="text-xs text-slate-400 pl-3">$\implies \tan^2(x) = \sec^2(x)-1$</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-slate-800/40 border border-slate-800 p-4">
+            <h3 class="text-xs uppercase tracking-wider font-bold text-amber-400 mb-3">Power-Reducing (Even $\sin/\cos$)</h3>
+            <ul class="space-y-3 text-slate-200">
+              <li>$\sin^2(x) = \dfrac{1 - \cos(2x)}{2}$</li>
+              <li>$\cos^2(x) = \dfrac{1 + \cos(2x)}{2}$</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 3: Trig Substitution Templates -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-bold text-cyan-400 mb-3">3. Trig Substitution Templates</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-800/70 text-slate-300 text-xs">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Radical Form</th>
+                  <th class="px-4 py-2.5 font-semibold">Substitution</th>
+                  <th class="px-4 py-2.5 font-semibold">$dx$</th>
+                  <th class="px-4 py-2.5 font-semibold">Simplified Radical</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                <tr>
+                  <td class="px-4 py-3">$\sqrt{a^2 - x^2}$</td>
+                  <td class="px-4 py-3 text-indigo-300">$x = a\sin(\theta)$</td>
+                  <td class="px-4 py-3">$a\cos(\theta)\,d\theta$</td>
+                  <td class="px-4 py-3 text-emerald-300">$a\cos(\theta)$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">$\sqrt{a^2 + x^2}$</td>
+                  <td class="px-4 py-3 text-indigo-300">$x = a\tan(\theta)$</td>
+                  <td class="px-4 py-3">$a\sec^2(\theta)\,d\theta$</td>
+                  <td class="px-4 py-3 text-emerald-300">$a\sec(\theta)$</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">$\sqrt{x^2 - a^2}$</td>
+                  <td class="px-4 py-3 text-indigo-300">$x = a\sec(\theta)$</td>
+                  <td class="px-4 py-3">$a\sec(\theta)\tan(\theta)\,d\theta$</td>
+                  <td class="px-4 py-3 text-emerald-300">$a\tan(\theta)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // Question Bank (42 curated, high-yield questions)
+    // Categories: 'calc1', 'trig_id', 'trig_sub'
+    // =========================================================
+    const QUESTION_BANK = [
+      // -------- CALC 1: DERIVATIVES & BASIC INTEGRALS (16 questions) --------
+      {
+        id: 'c1_1', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\sin(x)\\big]$',
+        options: ['$\\cos(x)$', '$-\\cos(x)$', '$\\sin(x)$', '$-\\sin(x)$'],
+        answer: 0,
+        explanation: 'The derivative of $\\sin(x)$ is $+\\cos(x)$. Watch the sign trap: integrating $\\sin(x)$ gives $-\\cos(x)+C$, whereas differentiating gives $+\\cos(x)$.'
+      },
+      {
+        id: 'c1_2', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\cos(x)\\big]$',
+        options: ['$-\\sin(x)$', '$\\sin(x)$', '$-\\cos(x)$', '$\\sec^2(x)$'],
+        answer: 0,
+        explanation: 'Every trig function starting with "c" ($\\cos, \\cot, \\csc$) has a negative derivative. Thus $\\frac{d}{dx}[\\cos(x)] = -\\sin(x)$.'
+      },
+      {
+        id: 'c1_3', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\tan(x)\\big]$',
+        options: ['$\\sec^2(x)$', '$\\sec(x)\\tan(x)$', '$-\\csc^2(x)$', '$\\ln|\\sec(x)|$'],
+        answer: 0,
+        explanation: 'By the quotient rule on $\\frac{\\sin x}{\\cos x}$, $\\frac{d}{dx}[\\tan(x)] = \\frac{1}{\\cos^2(x)} = \\sec^2(x)$.'
+      },
+      {
+        id: 'c1_4', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\sec(x)\\big]$',
+        options: ['$\\sec(x)\\tan(x)$', '$\\sec^2(x)$', '$\\ln|\\sec(x)+\\tan(x)|$', '$-\\sec(x)\\tan(x)$'],
+        answer: 0,
+        explanation: '$\\frac{d}{dx}[\\sec(x)] = \\frac{d}{dx}[(\\cos x)^{-1}] = \\sec(x)\\tan(x)$. Essential for Trig Sub with $x = a\\sec(\\theta)$!'
+      },
+      {
+        id: 'c1_5', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[e^x\\big]$',
+        options: ['$e^x$', '$x e^{x-1}$', '$\\frac{e^{x+1}}{x+1}$', '$e^x \\ln(x)$'],
+        answer: 0,
+        explanation: '$e^x$ is its own derivative and its own antiderivative: $\\frac{d}{dx}[e^x] = e^x$.'
+      },
+      {
+        id: 'c1_6', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\ln(x)\\big]$',
+        options: ['$\\dfrac{1}{x}$', '$x\\ln(x) - x$', '$\\dfrac{1}{x^2}$', '$e^{-x}$'],
+        answer: 0,
+        explanation: 'The derivative of $\\ln(x)$ is $\\frac{1}{x}$ (for $x > 0$). Remember: $\\frac{1}{x}$ is the derivative, NOT the integral of $\\ln(x)$.'
+      },
+      {
+        id: 'c1_7', category: 'calc1',
+        prompt: 'Evaluate: $\\dfrac{d}{dx}\\big[\\arctan(x)\\big]$',
+        options: ['$\\dfrac{1}{1+x^2}$', '$\\dfrac{1}{\\sqrt{1-x^2}}$', '$\\dfrac{1}{1-x^2}$', '$\\sec^2(x)$'],
+        answer: 0,
+        explanation: 'The derivative of $\\arctan(x)$ is $\\frac{1}{1+x^2}$. Notice the plus sign in the denominator and no square root.'
+      },
+      {
+        id: 'c1_8', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\sin(x)\\,dx$',
+        options: ['$-\\cos(x) + C$', '$\\cos(x) + C$', '$-\\sin(x) + C$', '$\\cos^2(x) + C$'],
+        answer: 0,
+        explanation: 'Classic sign trap! Check by differentiating: $\\frac{d}{dx}[-\\cos(x)] = -(-\\sin(x)) = \\sin(x)$.'
+      },
+      {
+        id: 'c1_9', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\cos(x)\\,dx$',
+        options: ['$\\sin(x) + C$', '$-\\sin(x) + C$', '$\\cos(x) + C$', '$-\\cos(x) + C$'],
+        answer: 0,
+        explanation: 'Check by differentiating: $\\frac{d}{dx}[\\sin(x)] = \\cos(x)$. No negative sign here.'
+      },
+      {
+        id: 'c1_10', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\tan(x)\\,dx$',
+        options: ['$\\ln|\\sec(x)| + C$', '$\\sec^2(x) + C$', '$\\ln|\\sin(x)| + C$', '$-\\ln|\\sec(x)| + C$'],
+        answer: 0,
+        explanation: 'Rewrite as $\\int \\frac{\\sin x}{\\cos x}\\,dx$ with $u = \\cos x$, giving $-\\ln|\\cos(x)| + C = \\ln|\\sec(x)| + C$.'
+      },
+      {
+        id: 'c1_11', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\sec(x)\\,dx$',
+        options: ['$\\ln|\\sec(x)+\\tan(x)| + C$', '$\\sec(x)\\tan(x) + C$', '$\\ln|\\sec(x)| + C$', '$\\tan(x) + C$'],
+        answer: 0,
+        explanation: 'Memorize this one cold! Multiplying top and bottom by $\\sec(x)+\\tan(x)$ yields $\\ln|\\sec(x)+\\tan(x)| + C$.'
+      },
+      {
+        id: 'c1_12', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\sec^2(x)\\,dx$',
+        options: ['$\\tan(x) + C$', '$\\sec(x)\\tan(x) + C$', '$\\frac{1}{3}\\sec^3(x) + C$', '$\\ln|\\sec(x)| + C$'],
+        answer: 0,
+        explanation: 'Since $\\frac{d}{dx}[\\tan(x)] = \\sec^2(x)$, going backwards immediately gives $\\tan(x) + C$.'
+      },
+      {
+        id: 'c1_13', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\sec(x)\\tan(x)\\,dx$',
+        options: ['$\\sec(x) + C$', '$\\tan(x) + C$', '$\\frac{1}{2}\\tan^2(x) + C$', '$\\ln|\\sec(x)| + C$'],
+        answer: 0,
+        explanation: 'Since $\\frac{d}{dx}[\\sec(x)] = \\sec(x)\\tan(x)$, integrating gives $\\sec(x) + C$.'
+      },
+      {
+        id: 'c1_14', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\dfrac{1}{x}\\,dx$',
+        options: ['$\\ln|x| + C$', '$-\\dfrac{1}{x^2} + C$', '$x\\ln(x) - x + C$', '$\\ln(x^2) + C$'],
+        answer: 0,
+        explanation: 'Power rule fails for $x^{-1}$. The antiderivative of $\\frac{1}{x}$ is $\\ln|x| + C$ (don\'t forget absolute value!).'
+      },
+      {
+        id: 'c1_15', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\ln(x)\\,dx$',
+        options: ['$x\\ln(x) - x + C$', '$\\dfrac{1}{x} + C$', '$x\\ln(x) + x + C$', '$\\dfrac{(\\ln x)^2}{2} + C$'],
+        answer: 0,
+        explanation: 'Classic Integration by Parts ($u = \\ln x, dv = dx$) gives $x\\ln(x) - x + C$. Differentiate to verify!'
+      },
+      {
+        id: 'c1_16', category: 'calc1',
+        prompt: 'Evaluate: $\\displaystyle\\int \\dfrac{1}{1+x^2}\\,dx$',
+        options: ['$\\arctan(x) + C$', '$\\ln|1+x^2| + C$', '$\\arcsin(x) + C$', '$\\dfrac{-2x}{(1+x^2)^2} + C$'],
+        answer: 0,
+        explanation: 'Direct reverse of $\\frac{d}{dx}[\\arctan(x)] = \\frac{1}{1+x^2}$. Shows up constantly in partial fractions and trig sub.'
+      },
+
+      // -------- TRIG IDENTITIES & POWERS (13 questions) --------
+      {
+        id: 'ti_1', category: 'trig_id',
+        prompt: 'Using $\\sin^2(x) + \\cos^2(x) = 1$, what is $\\sin^2(x)$ equal to?',
+        options: ['$1 - \\cos^2(x)$', '$\\cos^2(x) - 1$', '$1 + \\cos^2(x)$', '$\\sec^2(x) - 1$'],
+        answer: 0,
+        explanation: 'Subtract $\\cos^2(x)$ from both sides of $\\sin^2(x) + \\cos^2(x) = 1$ to get $\\sin^2(x) = 1 - \\cos^2(x)$.'
+      },
+      {
+        id: 'ti_2', category: 'trig_id',
+        prompt: 'Using $1 + \\tan^2(x) = \\sec^2(x)$, what is $\\tan^2(x)$ equal to?',
+        options: ['$\\sec^2(x) - 1$', '$1 - \\sec^2(x)$', '$1 + \\sec^2(x)$', '$\\sec^2(x) + 1$'],
+        answer: 0,
+        explanation: 'Subtract $1$ from both sides of $1 + \\tan^2(x) = \\sec^2(x)$ to get $\\tan^2(x) = \\sec^2(x) - 1$.'
+      },
+      {
+        id: 'ti_3', category: 'trig_id',
+        prompt: 'Simplify the expression: $\\sec^2(x) - \\tan^2(x)$',
+        options: ['$1$', '$-1$', '$0$', '$\\cos^2(x)$'],
+        answer: 0,
+        explanation: 'From $1 + \\tan^2(x) = \\sec^2(x)$, subtracting $\\tan^2(x)$ gives $\\sec^2(x) - \\tan^2(x) = 1$.'
+      },
+      {
+        id: 'ti_4', category: 'trig_id',
+        prompt: 'Which power-reducing identity replaces $\\sin^2(x)$ when both $\\sin$ and $\\cos$ have even powers?',
+        options: ['$\\dfrac{1 - \\cos(2x)}{2}$', '$\\dfrac{1 + \\cos(2x)}{2}$', '$1 - \\cos^2(x)$', '$\\dfrac{1 - \\sin(2x)}{2}$'],
+        answer: 0,
+        explanation: 'For $\\sin^2(x)$, remember the MINUS sign: $\\frac{1 - \\cos(2x)}{2}$. For $\\cos^2(x)$, it is PLUS.'
+      },
+      {
+        id: 'ti_5', category: 'trig_id',
+        prompt: 'Which power-reducing identity replaces $\\cos^2(x)$?',
+        options: ['$\\dfrac{1 + \\cos(2x)}{2}$', '$\\dfrac{1 - \\cos(2x)}{2}$', '$\\dfrac{1 + \\sin(2x)}{2}$', '$1 + \\sin^2(x)$'],
+        answer: 0,
+        explanation: 'For $\\cos^2(x)$, remember the PLUS sign: $\\frac{1 + \\cos(2x)}{2}$.'
+      },
+      {
+        id: 'ti_6', category: 'trig_id',
+        prompt: 'To evaluate $\\displaystyle\\int \\sin^3(x)\\cos^4(x)\\,dx$, what is the best first step?',
+        options: [
+          'Peel off one $\\sin(x)\\,dx$ and use $u = \\cos(x)$',
+          'Peel off one $\\cos(x)\\,dx$ and use $u = \\sin(x)$',
+          'Use power-reducing formulas on both',
+          'Use $u = \\sin(x)\\cos(x)$'
+        ],
+        answer: 0,
+        explanation: 'The power of $\\sin(x)$ is ODD! Peel off one $\\sin(x)$ to be part of $du$, convert $\\sin^2(x) = 1-\\cos^2(x)$, and substitute $u = \\cos(x)$.'
+      },
+      {
+        id: 'ti_7', category: 'trig_id',
+        prompt: 'To evaluate $\\displaystyle\\int \\sin^2(x)\\cos^5(x)\\,dx$, what is the best substitution?',
+        options: [
+          '$u = \\sin(x)$ (peel off $\\cos(x)\\,dx$)',
+          '$u = \\cos(x)$ (peel off $\\sin(x)\\,dx$)',
+          '$u = \\tan(x)$',
+          'Power-reducing identity only'
+        ],
+        answer: 0,
+        explanation: 'The power of $\\cos(x)$ is ODD! Save one $\\cos(x)\\,dx$ for $du = \\cos(x)\\,dx$, convert $\\cos^4(x) = (1-\\sin^2(x))^2$, and let $u = \\sin(x)$.'
+      },
+      {
+        id: 'ti_8', category: 'trig_id',
+        prompt: 'To evaluate $\\displaystyle\\int \\tan^3(x)\\sec^4(x)\\,dx$ using an EVEN power of $\\sec(x)$, what should you peel off for $du$?',
+        options: [
+          '$\\sec^2(x)\\,dx$ and let $u = \\tan(x)$',
+          '$\\sec(x)\\tan(x)\\,dx$ and let $u = \\sec(x)$',
+          '$\\tan^2(x)\\,dx$ and let $u = \\sec(x)$',
+          '$\\sec(x)\\,dx$ and let $u = \\tan(x)$'
+        ],
+        answer: 0,
+        explanation: 'When $\\sec(x)$ has an EVEN power, peel off $\\sec^2(x)\\,dx$ (the derivative of $\\tan x$), rewrite the rest using $\\sec^2(x) = 1 + \\tan^2(x)$, and set $u = \\tan(x)$.'
+      },
+      {
+        id: 'ti_9', category: 'trig_id',
+        prompt: 'To evaluate $\\displaystyle\\int \\tan^5(x)\\sec^3(x)\\,dx$ (odd power of $\\tan$), what should you peel off for $du$?',
+        options: [
+          '$\\sec(x)\\tan(x)\\,dx$ and let $u = \\sec(x)$',
+          '$\\sec^2(x)\\,dx$ and let $u = \\tan(x)$',
+          '$\\tan(x)\\,dx$ and let $u = \\sec(x)$',
+          '$\\sec^3(x)\\,dx$ and let $u = \\tan(x)$'
+        ],
+        answer: 0,
+        explanation: 'When $\\tan(x)$ has an ODD power (and there is at least one $\\sec x$), peel off $\\sec(x)\\tan(x)\\,dx$ (the derivative of $\\sec x$), convert remaining $\\tan^2(x) = \\sec^2(x)-1$, and set $u = \\sec(x)$.'
+      },
+      {
+        id: 'ti_10', category: 'trig_id',
+        prompt: 'Rewrite $\\displaystyle\\int \\sin^3(x)\\cos^2(x)\\,dx$ ready for $u = \\cos(x)$:',
+        options: [
+          '$\\int (1 - \\cos^2(x))\\cos^2(x)\\sin(x)\\,dx$',
+          '$\\int (1 + \\cos^2(x))\\cos^2(x)\\sin(x)\\,dx$',
+          '$\\int \\sin^3(x)(1 - \\sin^2(x))\\,dx$',
+          '$\\int (\\cos^2(x) - 1)\\sin^2(x)\\,dx$'
+        ],
+        answer: 0,
+        explanation: 'Split $\\sin^3(x) = \\sin^2(x)\\sin(x)$, then replace $\\sin^2(x)$ with $1 - \\cos^2(x)$.'
+      },
+      {
+        id: 'ti_11', category: 'trig_id',
+        prompt: 'How do you evaluate $\\displaystyle\\int \\tan^2(x)\\,dx$?',
+        options: [
+          'Rewrite as $\\int (\\sec^2(x) - 1)\\,dx = \\tan(x) - x + C$',
+          'Rewrite as $\\int (1 - \\sec^2(x))\\,dx = x - \\tan(x) + C$',
+          'Use power rule to get $\\frac{1}{3}\\tan^3(x) + C$',
+          'Use $\\int \\frac{\\sin^2 x}{\\cos^2 x}\\,dx = \\ln|\\cos x| + C$'
+        ],
+        answer: 0,
+        explanation: 'Use $1 + \\tan^2(x) = \\sec^2(x) \\implies \\tan^2(x) = \\sec^2(x) - 1$, then integrate term by term.'
+      },
+      {
+        id: 'ti_12', category: 'trig_id',
+        prompt: 'To evaluate $\\displaystyle\\int \\sin^2(x)\\cos^2(x)\\,dx$, which strategy is required?',
+        options: [
+          'Power-reducing identities (half-angle formulas)',
+          'Peel off one $\\sin(x)\\,dx$ and set $u = \\cos(x)$',
+          'Peel off one $\\cos(x)\\,dx$ and set $u = \\sin(x)$',
+          'Trig substitution $x = \\sin(\\theta)$'
+        ],
+        answer: 0,
+        explanation: 'When BOTH $\\sin$ and $\\cos$ have even powers, peeling off a single factor leaves an odd power you can\'t convert cleanly. Use the power-reducing formulas!'
+      },
+      {
+        id: 'ti_13', category: 'trig_id',
+        prompt: 'Rewrite $\\displaystyle\\int \\tan^2(x)\\sec^4(x)\\,dx$ prepared for $u = \\tan(x)$:',
+        options: [
+          '$\\int \\tan^2(x)(1 + \\tan^2(x))\\sec^2(x)\\,dx$',
+          '$\\int (\\sec^2(x) - 1)\\sec^4(x)\\,dx$',
+          '$\\int \\tan^2(x)(\\tan^2(x) - 1)\\sec^2(x)\\,dx$',
+          '$\\int (1 + \\tan^2(x))^2 \\sec^2(x)\\,dx$'
+        ],
+        answer: 0,
+        explanation: 'Split $\\sec^4(x) = \\sec^2(x)\\sec^2(x)$. Keep one $\\sec^2(x)\\,dx$ for $du$, and convert the other using $\\sec^2(x) = 1 + \\tan^2(x)$.'
+      },
+
+      // -------- TRIG SUBSTITUTION (13 questions) --------
+      {
+        id: 'ts_1', category: 'trig_sub',
+        prompt: 'Which trig substitution is used for $\\sqrt{a^2 - x^2}$?',
+        options: ['$x = a\\sin(\\theta)$', '$x = a\\tan(\\theta)$', '$x = a\\sec(\\theta)$', '$x = a\\cos^2(\\theta)$'],
+        answer: 0,
+        explanation: 'With $x = a\\sin(\\theta)$, $a^2 - x^2 = a^2(1 - \\sin^2\\theta) = a^2\\cos^2\\theta$.'
+      },
+      {
+        id: 'ts_2', category: 'trig_sub',
+        prompt: 'Which trig substitution is used for $\\sqrt{a^2 + x^2}$?',
+        options: ['$x = a\\tan(\\theta)$', '$x = a\\sin(\\theta)$', '$x = a\\sec(\\theta)$', '$x = a\\cot(\\theta)$'],
+        answer: 0,
+        explanation: 'With $x = a\\tan(\\theta)$, $a^2 + x^2 = a^2(1 + \\tan^2\\theta) = a^2\\sec^2\\theta$.'
+      },
+      {
+        id: 'ts_3', category: 'trig_sub',
+        prompt: 'Which trig substitution is used for $\\sqrt{x^2 - a^2}$?',
+        options: ['$x = a\\sec(\\theta)$', '$x = a\\sin(\\theta)$', '$x = a\\tan(\\theta)$', '$x = a\\cos(\\theta)$'],
+        answer: 0,
+        explanation: 'With $x = a\\sec(\\theta)$, $x^2 - a^2 = a^2(\\sec^2\\theta - 1) = a^2\\tan^2\\theta$.'
+      },
+      {
+        id: 'ts_4', category: 'trig_sub',
+        prompt: 'Choose the right substitution for $\\displaystyle\\int \\frac{dx}{\\sqrt{9 - x^2}}$:',
+        options: ['$x = 3\\sin(\\theta)$', '$x = 9\\sin(\\theta)$', '$x = 3\\tan(\\theta)$', '$x = 3\\sec(\\theta)$'],
+        answer: 0,
+        explanation: 'Here $a^2 = 9 \\implies a = 3$. The form is $\\sqrt{a^2 - x^2}$, so use $x = 3\\sin(\\theta)$.'
+      },
+      {
+        id: 'ts_5', category: 'trig_sub',
+        prompt: 'Choose the right substitution for $\\displaystyle\\int \\frac{dx}{x^2\\sqrt{4 + x^2}}$:',
+        options: ['$x = 2\\tan(\\theta)$', '$x = 4\\tan(\\theta)$', '$x = 2\\sin(\\theta)$', '$x = 2\\sec(\\theta)$'],
+        answer: 0,
+        explanation: 'Here $a^2 = 4 \\implies a = 2$. The form is $\\sqrt{a^2 + x^2}$, so use $x = 2\\tan(\\theta)$.'
+      },
+      {
+        id: 'ts_6', category: 'trig_sub',
+        prompt: 'Choose the right substitution for $\\displaystyle\\int \\sqrt{x^2 - 16}\\,dx$:',
+        options: ['$x = 4\\sec(\\theta)$', '$x = 4\\sin(\\theta)$', '$x = 4\\tan(\\theta)$', '$x = 16\\sec(\\theta)$'],
+        answer: 0,
+        explanation: 'Here $a^2 = 16 \\implies a = 4$. The form is $\\sqrt{x^2 - a^2}$, so use $x = 4\\sec(\\theta)$.'
+      },
+      {
+        id: 'ts_7', category: 'trig_sub',
+        prompt: 'If you substitute $x = 5\\sin(\\theta)$, what is $dx$?',
+        options: ['$5\\cos(\\theta)\\,d\\theta$', '$-5\\cos(\\theta)\\,d\\theta$', '$5\\sec^2(\\theta)\\,d\\theta$', '$5\\sin(\\theta)\\cos(\\theta)\\,d\\theta$'],
+        answer: 0,
+        explanation: 'Differentiating $x = 5\\sin(\\theta)$ with respect to $\\theta$ gives $dx = 5\\cos(\\theta)\\,d\\theta$.'
+      },
+      {
+        id: 'ts_8', category: 'trig_sub',
+        prompt: 'If you substitute $x = 3\\tan(\\theta)$, what is $dx$?',
+        options: ['$3\\sec^2(\\theta)\\,d\\theta$', '$3\\sec(\\theta)\\tan(\\theta)\\,d\\theta$', '$3\\cos(\\theta)\\,d\\theta$', '$9\\sec^2(\\theta)\\,d\\theta$'],
+        answer: 0,
+        explanation: 'Since $\\frac{d}{d\\theta}[\\tan(\\theta)] = \\sec^2(\\theta)$, we get $dx = 3\\sec^2(\\theta)\\,d\\theta$.'
+      },
+      {
+        id: 'ts_9', category: 'trig_sub',
+        prompt: 'If you substitute $x = 4\\sec(\\theta)$, what is $dx$?',
+        options: ['$4\\sec(\\theta)\\tan(\\theta)\\,d\\theta$', '$4\\sec^2(\\theta)\\,d\\theta$', '$4\\tan(\\theta)\\,d\\theta$', '$-4\\sec(\\theta)\\tan(\\theta)\\,d\\theta$'],
+        answer: 0,
+        explanation: 'Since $\\frac{d}{d\\theta}[\\sec(\\theta)] = \\sec(\\theta)\\tan(\\theta)$, we get $dx = 4\\sec(\\theta)\\tan(\\theta)\\,d\\theta$.'
+      },
+      {
+        id: 'ts_10', category: 'trig_sub',
+        prompt: 'With $x = 3\\sin(\\theta)$ (and $\\cos\\theta \\ge 0$), what does $\\sqrt{9 - x^2}$ simplify to?',
+        options: ['$3\\cos(\\theta)$', '$9\\cos(\\theta)$', '$3\\sin(\\theta)$', '$3\\sec(\\theta)$'],
+        answer: 0,
+        explanation: '$\\sqrt{9 - 9\\sin^2\\theta} = \\sqrt{9(1-\\sin^2\\theta)} = \\sqrt{9\\cos^2\\theta} = 3\\cos(\\theta)$.'
+      },
+      {
+        id: 'ts_11', category: 'trig_sub',
+        prompt: 'With $x = 2\\tan(\\theta)$ (and $\\sec\\theta \\ge 0$), what does $\\sqrt{4 + x^2}$ simplify to?',
+        options: ['$2\\sec(\\theta)$', '$4\\sec(\\theta)$', '$2\\tan(\\theta)$', '$2\\cos(\\theta)$'],
+        answer: 0,
+        explanation: '$\\sqrt{4 + 4\\tan^2\\theta} = \\sqrt{4(1+\\tan^2\\theta)} = \\sqrt{4\\sec^2\\theta} = 2\\sec(\\theta)$.'
+      },
+      {
+        id: 'ts_12', category: 'trig_sub',
+        prompt: 'With $x = 4\\sec(\\theta)$ (and $\\tan\\theta \\ge 0$), what does $\\sqrt{x^2 - 16}$ simplify to?',
+        options: ['$4\\tan(\\theta)$', '$4\\sec(\\theta)$', '$16\\tan(\\theta)$', '$4\\cos(\\theta)$'],
+        answer: 0,
+        explanation: '$\\sqrt{16\\sec^2\\theta - 16} = \\sqrt{16(\\sec^2\\theta - 1)} = \\sqrt{16\\tan^2\\theta} = 4\\tan(\\theta)$.'
+      },
+      {
+        id: 'ts_13', category: 'trig_sub',
+        prompt: 'Which Pythagorean identity powers the substitution $x = a\\tan(\\theta)$ for $\\sqrt{a^2 + x^2}$?',
+        options: [
+          '$1 + \\tan^2(\\theta) = \\sec^2(\\theta)$',
+          '$\\sin^2(\\theta) + \\cos^2(\\theta) = 1$',
+          '$\\tan^2(\\theta) = 1 - \\sec^2(\\theta)$',
+          '$\\cos^2(\\theta) = \\frac{1 + \\cos(2\\theta)}{2}$'
+        ],
+        answer: 0,
+        explanation: 'Factoring out $a^2$ leaves $1 + \\tan^2(\\theta)$, which collapses neatly to $\\sec^2(\\theta)$ under the square root.'
+      }
+    ];
+
+    const CATEGORY_META = {
+      calc1: { label: 'Calc 1 Deriv & Int', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25' },
+      trig_id: { label: 'Trig Identities & Powers', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/25' },
+      trig_sub: { label: 'Trig Substitution', badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/25' }
+    };
+
+    // App State
+    let currentMode = 'all';
+    let currentQuestion = null;
+    let lastQuestionId = null;
+    let shuffledOptions = [];
+    let answered = false;
+
+    let stats = {
+      correct: 0,
+      total: 0,
+      streak: 0
+    };
+
+    // DOM Elements
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const statStreak = document.getElementById('statStreak');
+    const statAccuracy = document.getElementById('statAccuracy');
+    const statCorrect = document.getElementById('statCorrect');
+    const statTotal = document.getElementById('statTotal');
+    const resetStatsBtn = document.getElementById('resetStatsBtn');
+    const categoryBadge = document.getElementById('categoryBadge');
+    const questionPrompt = document.getElementById('questionPrompt');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const feedbackIcon = document.getElementById('feedbackIcon');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackExplanation = document.getElementById('feedbackExplanation');
+    const nextBtn = document.getElementById('nextBtn');
+    const poolInfo = document.getElementById('poolInfo');
+
+    const cheatSheetModal = document.getElementById('cheatSheetModal');
+    const toggleCheatSheetBtn = document.getElementById('toggleCheatSheetBtn');
+    const closeCheatSheetBtn = document.getElementById('closeCheatSheetBtn');
+    const cheatSheetBackdrop = document.getElementById('cheatSheetBackdrop');
+    const cheatSheetContent = document.getElementById('cheatSheetContent');
+
+    // Utility: Safe KaTeX rendering
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Utility: Fisher-Yates Shuffle
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredPool() {
+      if (currentMode === 'all') return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.category === currentMode);
+    }
+
+    function updateModeTabsUI() {
+      modeTabs.forEach(tab => {
+        const isActive = tab.dataset.mode === currentMode;
+        if (isActive) {
+          tab.className = 'mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-indigo-600/20 border-indigo-500 text-indigo-200 shadow-sm shadow-indigo-500/10';
+        } else {
+          tab.className = 'mode-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700';
+        }
+      });
+    }
+
+    function updateStatsUI() {
+      statStreak.textContent = stats.streak;
+      statCorrect.textContent = stats.correct;
+      statTotal.textContent = stats.total;
+      if (stats.total === 0) {
+        statAccuracy.textContent = '—';
+      } else {
+        const pct = Math.round((stats.correct / stats.total) * 100);
+        statAccuracy.textContent = `${pct}%`;
+      }
+    }
+
+    function loadNextQuestion() {
+      const pool = getFilteredPool();
+      poolInfo.textContent = `${pool.length} questions in current pool`;
+
+      // Never repeat the exact same question back-to-back
+      let candidates = pool.filter(q => q.id !== lastQuestionId);
+      if (candidates.length === 0) candidates = pool;
+
+      currentQuestion = candidates[Math.floor(Math.random() * candidates.length)];
+      lastQuestionId = currentQuestion.id;
+      answered = false;
+
+      // Shuffle options while tracking correct index
+      shuffledOptions = shuffle(
+        currentQuestion.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === currentQuestion.answer
+        }))
+      );
+
+      // Update Category Badge
+      const meta = CATEGORY_META[currentQuestion.category];
+      categoryBadge.textContent = meta.label;
+      categoryBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${meta.badgeClass}`;
+
+      // Render Prompt
+      questionPrompt.innerHTML = currentQuestion.prompt;
+      renderMath(questionPrompt);
+
+      // Render Options
+      optionsContainer.innerHTML = '';
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = i;
+        btn.className = 'option-btn group flex items-center gap-3 w-full text-left p-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 hover:border-indigo-500/60 text-slate-100 transition-all active:scale-[0.99]';
+        btn.innerHTML = `
+          <span class="key-badge w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 group-hover:text-indigo-300 group-hover:border-indigo-500/50 text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+            ${i + 1}
+          </span>
+          <span class="option-text flex-1 min-w-0 leading-snug">${opt.text}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(i));
+        optionsContainer.appendChild(btn);
+      });
+      renderMath(optionsContainer);
+
+      // Hide feedback
+      feedbackBox.classList.add('hidden');
+      nextBtn.disabled = true;
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const selectedOpt = shuffledOptions[selectedIndex];
+      const isCorrect = selectedOpt.isCorrect;
+
+      // Update stats
+      stats.total += 1;
+      if (isCorrect) {
+        stats.correct += 1;
+        stats.streak += 1;
+      } else {
+        stats.streak = 0;
+      }
+      updateStatsUI();
+
+      // Style all option buttons
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const opt = shuffledOptions[idx];
+        const badge = btn.querySelector('.key-badge');
+
+        if (opt.isCorrect) {
+          btn.className = 'option-btn flex items-center gap-3 w-full text-left p-4 rounded-xl bg-emerald-500/15 border border-emerald-500 text-emerald-100 cursor-default';
+          badge.className = 'key-badge w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0';
+          badge.textContent = '✓';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'option-btn flex items-center gap-3 w-full text-left p-4 rounded-xl bg-rose-500/15 border border-rose-500 text-rose-100 cursor-default';
+          badge.className = 'key-badge w-7 h-7 rounded-lg bg-rose-500 text-white text-xs font-bold flex items-center justify-center shrink-0';
+          badge.textContent = '✕';
+        } else {
+          btn.className = 'option-btn flex items-center gap-3 w-full text-left p-4 rounded-xl bg-slate-900/50 border border-slate-800 text-slate-500 opacity-60 cursor-default';
+        }
+      });
+
+      // Show feedback
+      feedbackBox.classList.remove('hidden');
+      if (isCorrect) {
+        feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border bg-emerald-500/10 border-emerald-500/30 transition-all';
+        feedbackIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-sm font-bold mt-0.5 bg-emerald-500 text-slate-950';
+        feedbackIcon.textContent = '✓';
+        feedbackTitle.className = 'text-sm sm:text-base font-bold text-emerald-300';
+        feedbackTitle.textContent = stats.streak >= 3 ? `Correct! ${stats.streak} in a row!` : 'Correct!';
+      } else {
+        feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border bg-rose-500/10 border-rose-500/30 transition-all';
+        feedbackIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-sm font-bold mt-0.5 bg-rose-500 text-white';
+        feedbackIcon.textContent = '✕';
+        feedbackTitle.className = 'text-sm sm:text-base font-bold text-rose-300';
+        feedbackTitle.textContent = 'Not quite — review the rule:';
+      }
+
+      feedbackExplanation.innerHTML = currentQuestion.explanation;
+      renderMath(feedbackExplanation);
+
+      nextBtn.disabled = false;
+    }
+
+    // Event Listeners
+    modeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentMode = tab.dataset.mode;
+        updateModeTabsUI();
+        loadNextQuestion();
+      });
+    });
+
+    nextBtn.addEventListener('click', loadNextQuestion);
+
+    resetStatsBtn.addEventListener('click', () => {
+      stats = { correct: 0, total: 0, streak: 0 };
+      updateStatsUI();
+    });
+
+    // Cheat sheet modal
+    function openCheatSheet() {
+      cheatSheetModal.classList.remove('hidden');
+      cheatSheetModal.classList.add('flex');
+      renderMath(cheatSheetContent);
+    }
+
+    function closeCheatSheet() {
+      cheatSheetModal.classList.add('hidden');
+      cheatSheetModal.classList.remove('flex');
+    }
+
+    toggleCheatSheetBtn.addEventListener('click', openCheatSheet);
+    closeCheatSheetBtn.addEventListener('click', closeCheatSheet);
+    cheatSheetBackdrop.addEventListener('click', closeCheatSheet);
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Escape closes modal
+      if (e.key === 'Escape' && !cheatSheetModal.classList.contains('hidden')) {
+        closeCheatSheet();
+        return;
+      }
+      // Ignore shortcuts while modal is open
+      if (!cheatSheetModal.classList.contains('hidden')) return;
+
+      if (['1', '2', '3', '4'].includes(e.key) && !answered) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < shuffledOptions.length) {
+          handleAnswer(idx);
+        }
+      } else if ((e.key === 'Enter' || e.key === ' ') && answered) {
+        e.preventDefault();
+        loadNextQuestion();
+      }
+    });
+
+    // Initialize on window load (ensures KaTeX defer scripts are ready)
+    window.addEventListener('load', () => {
+      updateModeTabsUI();
+      updateStatsUI();
+      loadNextQuestion();
+    });
+  </script>
+</body>
+</html>
