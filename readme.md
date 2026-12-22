@@ -4,6 +4,12 @@ A fast, single-page drilling web app for Calculus 2 students to build instant re
 
 > *You cannot integrate backwards if you hesitate going forwards.*
 
+<img width="901" height="657" alt="image" src="https://github.com/user-attachments/assets/1eef2823-8aaf-4721-8aca-9b4187a3e0c2" />
+
+Link to live app: 
+
+Link to conversation: https://gemini.google.com/app/1d016ecf58d30b61
+
 ## Features
 
 - **Single-File Architecture:** Pure HTML, Tailwind CSS (CDN), vanilla JavaScript, and [KaTeX](https://katex.org/) for crisp LaTeX math rendering—no build step or dependencies required.
