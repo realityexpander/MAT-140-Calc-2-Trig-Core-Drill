@@ -8,7 +8,10 @@ A fast, single-page drilling web app for Calculus 2 students to build instant re
 
 Link to live app: https://realityexpander.github.io/MAT-140-Calc-1-integrate-Derive-Trig-Drill/
 
-Link to conversation: https://gemini.google.com/app/1d016ecf58d30b61
+Link to Quiz App conversation: https://gemini.google.com/app/1d016ecf58d30b61
+
+Link to original conversation about Calc 2: https://share.google/aimode/6apVkbvmP0sXc8eIp
+
 
 ## Features
 
